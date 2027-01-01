@@ -40,7 +40,7 @@ const aboutText = [`# ${profile.name}`, profile.role, '', ...profile.summary].jo
 const skillsText = skillGroups
   .map(
     (group) =>
-      `${group.category}\n  ${group.items.map((item) => item.name).join(' · ')}`,
+      `${group.category}\n  ${group.items.join(' · ')}`,
   )
   .join('\n\n')
 
@@ -243,6 +243,11 @@ export function useTerminalShell() {
   const onReady = useCallback(
     (wt: WTerm) => {
       termRef.current = wt
+
+      // wterm focuses itself on start. The terminal sits below the fold, so give
+      // focus back or it would swallow the keys people use to scroll the page.
+      const focused = document.activeElement
+      if (focused instanceof HTMLElement && wt.element.contains(focused)) focused.blur()
 
       // wterm scrolls to the bottom on every input, which discards the user's
       // scrollback position. Record the scroll position before each key so we

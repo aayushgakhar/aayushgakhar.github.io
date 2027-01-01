@@ -6,8 +6,8 @@ Personal portfolio for Aayush Gakhar, a backend software engineer. A single-page
 
 - **React 19** + **TypeScript**
 - **Vite 8** (build tooling)
-- **Tailwind CSS 4** (CSS-first config in `src/index.css`)
-- **Motion** (scroll reveals) + **lucide-react** (icons)
+- Plain CSS in `src/index.css`, with dark and light palettes as custom properties
+- **@wterm/react** + **just-bash** (the interactive terminal)
 
 ## Getting started
 
@@ -24,10 +24,11 @@ npm run preview  # preview the production build
 
 ```
 src/
-  components/    reusable UI (Section, Reveal, cards, icons, theme toggle)
-  sections/      page sections (Hero, About, Experience, Skills, Projects, ...)
+  components/    reusable UI (section heading, commit graph, theme toggle)
+  sections/      page sections (Hero, About, Systems, Experience, ...)
+  effects/       plain DOM effects: hero canvas, system simulations, reveals
   data/          all content lives in portfolio.ts
-  hooks/         useTheme, useActiveSection
+  hooks/         useTheme, useTerminalShell
   types.ts       shared data types
 ```
 
