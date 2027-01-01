@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="js" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" type="image/svg+xml" href="/preview/favicon.svg" />
+    <link rel="icon" href="/preview/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/preview/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/preview/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/preview/favicon-16x16.png" />
+
+    <meta name="theme-color" content="#07080b" />
+    <meta name="description" content="Aayush Gakhar — Backend Software Engineer building scalable, resilient distributed systems." />
+    <meta property="og:title" content="Aayush Gakhar — Backend Software Engineer" />
+    <meta property="og:description" content="Backend engineer focused on distributed systems, high-throughput services and reliable infrastructure." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aayushgakhar.github.io/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@200..800&family=JetBrains+Mono:wght@100..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Aayush Gakhar — Backend Software Engineer</title>
+
+    <script>
+      // Dark unless the visitor picked light here before (see src/hooks/useTheme.ts).
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f6f7f2'
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/preview/assets/index-DYP08qwA.js"></script>
+    <link rel="stylesheet" crossorigin href="/preview/assets/index-BLi320bq.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
