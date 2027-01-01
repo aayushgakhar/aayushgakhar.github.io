@@ -1457,6 +1457,7 @@ button {
   border-radius: 20px;
   background: #090a0e;
   color: #eceef2;
+  color-scheme: dark;
 }
 
 .shell-bar {
