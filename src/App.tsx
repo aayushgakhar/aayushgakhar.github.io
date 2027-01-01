@@ -1,30 +1,45 @@
+import { useEffect, useRef } from 'react'
+import { initFx } from './effects/fx'
 import { About } from './sections/About'
 import { Achievements } from './sections/Achievements'
 import { Contact } from './sections/Contact'
 import { Experience } from './sections/Experience'
-import { Footer } from './sections/Footer'
 import { GitHubActivity } from './sections/GitHubActivity'
 import { Hero } from './sections/Hero'
 import { Navbar } from './sections/Navbar'
 import { Projects } from './sections/Projects'
 import { Skills } from './sections/Skills'
+import { Systems } from './sections/Systems'
 
 function App() {
+  const started = useRef(false)
+
+  // Page-wide effects attach once to the rendered markup. The ref keeps
+  // StrictMode's second run in development from attaching them twice.
+  useEffect(() => {
+    if (started.current) return
+    started.current = true
+    initFx()
+  }, [])
+
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#09090b]">
+    <>
+      <div className="progress" aria-hidden="true" />
+      <div className="cursor-glow" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       <Navbar />
+      <Hero />
       <main>
-        <Hero />
         <About />
+        <Systems />
         <Experience />
         <Skills />
         <Projects />
         <GitHubActivity />
         <Achievements />
-        <Contact />
       </main>
-      <Footer />
-    </div>
+      <Contact />
+    </>
   )
 }
 

@@ -1,7 +1,6 @@
 export interface Social {
   label: string
   href: string
-  icon: 'github' | 'linkedin' | 'mail' | 'telegram' | 'file'
 }
 
 export interface Experience {
@@ -16,7 +15,7 @@ export interface Experience {
 
 export interface SkillGroup {
   category: string
-  items: { name: string; icon?: string }[]
+  items: string[]
 }
 
 export interface Project {
@@ -50,4 +49,12 @@ export interface ContributionDay {
 export interface ContributionsResponse {
   total: Record<string, number>
   contributions: ContributionDay[]
+}
+
+export interface Metric {
+  to: number
+  decimals?: number
+  suffix: string
+  label: string
+  detail: string
 }

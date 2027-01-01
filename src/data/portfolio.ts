@@ -5,6 +5,7 @@ import type {
   Achievement,
   Education,
   Experience,
+  Metric,
   Project,
   SkillGroup,
   Social,
@@ -23,24 +24,20 @@ export const profile = {
     'Backend engineer with a focus on distributed systems and platform reliability. At WinZO I work across a suite of 30+ microservices, where I have shipped game logic serving 1M+ gameplays a day, a runtime-configurable job scheduler, a multi-cluster Redis access layer, and a distributed configuration cache.',
     'I care about the unglamorous parts: cutting cascading failures, removing redeploys from infra changes, and making systems observable. I like turning fragile, manual workflows into boring, automated ones.',
   ],
-  facts: [
-    { label: 'Currently', value: 'SDE, Backend @ WinZO' },
-    { label: 'Focus', value: 'Distributed systems' },
-    { label: 'Stack', value: 'Node.js · TypeScript' },
-    { label: 'Based in', value: 'New Delhi, India' },
-  ],
+  current: 'SDE, Backend @ WinZO',
+  focus: 'Distributed systems',
+  stack: 'Node.js · TypeScript',
 }
 
 export const socials: Social[] = [
-  { label: 'GitHub', href: 'https://github.com/aayushgakhar', icon: 'github' },
+  { label: 'GitHub', href: 'https://github.com/aayushgakhar' },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/aayush-gakhar/',
-    icon: 'linkedin',
   },
-  { label: 'Email', href: 'mailto:aayushgakhar13@gmail.com', icon: 'mail' },
-  { label: 'Telegram', href: 'http://t.me/aayushgakhar', icon: 'telegram' },
-  { label: 'Resume', href: profile.resumeUrl, icon: 'file' },
+  { label: 'Email', href: 'mailto:aayushgakhar13@gmail.com' },
+  { label: 'Telegram', href: 'http://t.me/aayushgakhar' },
+  { label: 'Resume', href: profile.resumeUrl },
 ]
 
 export const githubActivity = {
@@ -49,6 +46,15 @@ export const githubActivity = {
   apiUrl:
     'https://github-contributions-api.jogruber.de/v4/aayushgakhar-winzo?y=last',
 }
+
+export const metrics: Metric[] = [
+  { to: 250, suffix: 'M', label: 'platform users', detail: 'scaled up from 150M' },
+  { to: 1, suffix: 'M+', label: 'gameplays a day', detail: 'on game logic I shipped' },
+  { to: 99.8, decimals: 1, suffix: '%', label: 'uptime', detail: 'lifted from 98.5%' },
+  { to: 30, suffix: '+', label: 'microservices', detail: 'kept in config sync' },
+  { to: 400, suffix: '+', label: 'scheduled jobs', detail: 'changed with zero downtime' },
+  { to: 10, suffix: 'M+', label: 'daily transactions', detail: 'protected end to end' },
+]
 
 export const experience: Experience[] = [
   {
@@ -67,7 +73,7 @@ export const experience: Experience[] = [
       'Architected a resilient multi-cluster Redis access layer behind a "client resolver" abstraction, decoupling services from hardcoded hosts and enabling zero-downtime cluster switches at runtime.',
       'Developed a packet security framework (AES encryption + hash validation) to protect server-client communication, reducing cheating incidents by 60% across 10M+ daily transactions.',
       'Helped revamp the game architecture, reducing new game integration time from 2 months to 2 weeks.',
-      'Built in-game voice and chat from scratch with the Agora SDK, reaching 80%+ adoption within 2 weeks and increasing average session time by 15%.',
+      'Built in-game voice and chat with the AI companions from scratch on the Agora SDK, reaching 80%+ adoption within 2 weeks and increasing average session time by 15%.',
     ],
     tech: [
       'Node.js',
@@ -108,44 +114,19 @@ export const experience: Experience[] = [
 export const skillGroups: SkillGroup[] = [
   {
     category: 'Languages',
-    items: [
-      { name: 'TypeScript', icon: 'typescript/typescript-original' },
-      { name: 'JavaScript', icon: 'javascript/javascript-original' },
-      { name: 'Python', icon: 'python/python-original' },
-      { name: 'Java', icon: 'java/java-original' },
-      { name: 'C', icon: 'c/c-original' },
-    ],
+    items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'C'],
   },
   {
     category: 'Backend & Infra',
-    items: [
-      { name: 'Node.js', icon: 'nodejs/nodejs-original' },
-      { name: 'Express', icon: 'express/express-original' },
-      { name: 'WebSocket', icon: 'socketio/socketio-original' },
-      { name: 'Docker', icon: 'docker/docker-original' },
-      { name: 'AWS', icon: 'amazonwebservices/amazonwebservices-original-wordmark' },
-      { name: 'Linux', icon: 'linux/linux-original' },
-    ],
+    items: ['Node.js', 'Express', 'WebSocket', 'Docker', 'AWS', 'Linux'],
   },
   {
     category: 'Data & Messaging',
-    items: [
-      { name: 'MongoDB', icon: 'mongodb/mongodb-original' },
-      { name: 'PostgreSQL', icon: 'postgresql/postgresql-original' },
-      { name: 'Redis', icon: 'redis/redis-original' },
-      { name: 'Kafka', icon: 'apachekafka/apachekafka-original' },
-      { name: 'Amazon S3' },
-    ],
+    items: ['MongoDB', 'PostgreSQL', 'Redis', 'Kafka', 'Amazon S3'],
   },
   {
     category: 'Frontend & Tooling',
-    items: [
-      { name: 'React', icon: 'react/react-original' },
-      { name: 'Svelte', icon: 'svelte/svelte-original' },
-      { name: 'HTML/CSS', icon: 'html5/html5-original' },
-      { name: 'Git', icon: 'git/git-original' },
-      { name: 'Figma', icon: 'figma/figma-original' },
-    ],
+    items: ['React', 'Svelte', 'HTML/CSS', 'Git', 'Figma'],
   },
 ]
 
